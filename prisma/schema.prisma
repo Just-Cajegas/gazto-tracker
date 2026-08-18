@@ -16,6 +16,8 @@ model User {
   accounts     Account[]
   budgets      Budget[]
   binItems     BinItem[]
+
+  @@map("user")
 }
 
 model Transaction {
@@ -31,6 +33,8 @@ model Transaction {
   iconClass   String   @default("")
   createdAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("transaction")
 }
 
 model Account {
@@ -43,6 +47,8 @@ model Account {
   archived  Boolean  @default(false)
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("account")
 }
 
 model Budget {
@@ -54,6 +60,7 @@ model Budget {
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, category])
+  @@map("budget")
 }
 
 model BinItem {
@@ -69,4 +76,6 @@ model BinItem {
   iconClass   String   @default("")
   deletedAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("binitem")
 }
