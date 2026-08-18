@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-sidebar: #1e1e2e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    @apply text-gray-900 antialiased;
+  }
+
+  body {
+    background-color: #ffffff;
+    margin: 0;
+  }
+}
+
+.font-landing { 
+  font-family: var(--font-inter); 
+}
+
+.app-bg { background-color: #f0f2f5; }
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 0.5px solid #e5e7eb;
+  padding: 16px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary); 
+  color: #ffffff;
+  font-weight: 500; font-size: 0.75rem;
+  padding: 6px 12px; border-radius: 8px;
+  border: none; cursor: pointer;
+  transition: background-color 0.15s;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-primary:hover { background-color: var(--color-primary-hover); }
+
+.btn-secondary {
+  background-color: #f3f4f6; color: #374151;
+  font-weight: 500; font-size: 0.75rem;
+  padding: 6px 12px; border-radius: 8px;
+  border: 0.5px solid #e5e7eb; cursor: pointer;
+  transition: background-color 0.15s;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-secondary:hover { background-color: #e5e7eb; }
+
+.btn-success {
+  background-color: var(--color-success); color: #ffffff;
+  font-weight: 500; font-size: 0.75rem;
+  padding: 6px 12px; border-radius: 8px;
+  border: none; cursor: pointer;
+  transition: background-color 0.15s;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-success:hover { background-color: #15803d; }
+
+.btn-danger {
+  background-color: #fee2e2; color: #991b1b;
+  font-weight: 500; font-size: 0.75rem;
+  padding: 6px 12px; border-radius: 8px;
+  border: 0.5px solid #fca5a5; cursor: pointer;
+  transition: background-color 0.15s;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-danger:hover { background-color: #fecaca; }
+.btn-danger:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-restore {
+  background-color: #dcfce7; color: #166534;
+  font-weight: 500; font-size: 0.75rem;
+  padding: 6px 12px; border-radius: 8px;
+  border: 0.5px solid #86efac; cursor: pointer;
+  transition: background-color 0.15s;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-restore:hover { background-color: #bbf7d0; }
+
+.form-input {
+  width: 100%; padding: 8px 12px;
+  font-size: 0.75rem; border-radius: 8px;
+  border: 0.5px solid #e5e7eb;
+  background-color: #f9fafb; color: #111827;
+  outline: none; transition: border-color 0.15s;
+}
+.form-input:focus { border-color: var(--color-primary); }
+
+.form-label {
+  display: block; font-size: 0.7rem;
+  color: #6b7280; margin-bottom: 4px;
+}
+
+.badge-income { background-color: #dcfce7; color: #166534; font-size: 0.7rem; font-weight: 500; padding: 2px 8px; border-radius: 9999px; }
+.badge-expense { background-color: #fee2e2; color: #991b1b; font-size: 0.7rem; font-weight: 500; padding: 2px 8px; border-radius: 9999px; }
+
+.amt-income { color: var(--color-success); font-weight: 500; font-size: 0.75rem; }
+.amt-expense { color: var(--color-danger); font-weight: 500; font-size: 0.75rem; }

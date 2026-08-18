@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  password     String
+  fullName     String
+  createdAt    DateTime      @default(now())
+  transactions Transaction[]
+  accounts     Account[]
+  budgets      Budget[]
+  binItems     BinItem[]
+}
+
+model Transaction {
+  id          Int      @id @default(autoincrement())
+  userId      String
+  title       String
+  category    String
+  date        String
+  amount      Float
+  type        String
+  description String   @default("")
+  icon        String   @default("")
+  iconClass   String   @default("")
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  name      String
+  type      String
+  balance   Float    @default(0)
+  groupName String
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Budget {
+  id          Int      @id @default(autoincrement())
+  userId      String
+  category    String
+  budgetLimit Float
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+}
+
+model BinItem {
+  id          Int      @id @default(autoincrement())
+  userId      String
+  title       String
+  category    String
+  date        String
+  amount      Float
+  type        String
+  description String   @default("")
+  icon        String   @default("")
+  iconClass   String   @default("")
+  deletedAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
